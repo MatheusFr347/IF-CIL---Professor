@@ -8,8 +8,9 @@ class Greenbutton extends StatelessWidget {
   /// null = botão desabilitado (cinza).
   final VoidCallback? onPressed;
 
-  /// true = mostra um spinner e o texto "Entrando..." mantendo o botão verde.
+  /// true = mostra um spinner e [textoCarregando] mantendo o botão verde.
   final bool carregando;
+  final String textoCarregando;
 
   const Greenbutton({
     super.key,
@@ -17,6 +18,7 @@ class Greenbutton extends StatelessWidget {
     this.horizontalPadding = 70,
     required this.onPressed,
     this.carregando = false,
+    this.textoCarregando = 'Entrando...',
   });
 
   @override
@@ -36,7 +38,7 @@ class Greenbutton extends StatelessWidget {
             )
           : null,
       label: Text(
-        carregando ? 'Entrando...' : label,
+        carregando ? textoCarregando : label,
         style: const TextStyle(fontSize: 17),
       ),
       style: TextButton.styleFrom(

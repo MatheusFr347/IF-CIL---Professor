@@ -15,7 +15,11 @@ import 'package:flutter/material.dart';
 /// )
 /// ```
 class TextInputField extends StatefulWidget {
-  final String label;
+  /// Rótulo que flutua dentro do campo (estilo do login). Opcional.
+  final String? label;
+
+  /// Texto de exemplo dentro do campo (estilo formulário, com rótulo acima).
+  final String? hint;
   final IconData? icone;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -27,9 +31,14 @@ class TextInputField extends StatefulWidget {
   final bool autofocus;
   final bool enabled;
 
+  /// 1 = linha única (padrão). Maior que 1 = texto longo (ex.: enunciado).
+  final int maxLines;
+  final int? minLines;
+
   const TextInputField({
     super.key,
-    required this.label,
+    this.label,
+    this.hint,
     this.icone,
     this.controller,
     this.validator,
@@ -40,6 +49,8 @@ class TextInputField extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.autofocus = false,
     this.enabled = true,
+    this.maxLines = 1,
+    this.minLines,
   });
 
   @override
@@ -92,11 +103,17 @@ class _TextInputFieldState extends State<TextInputField> {
       validator: widget.validator,
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onSubmitted,
+      maxLines: widget.maxLines,
+      minLines: widget.minLines,
       decoration: InputDecoration(
         labelText: widget.label,
+        hintText: widget.hint,
         prefixIcon: widget.icone == null ? null : Icon(widget.icone),
         // Só aparece quando há texto digitado.
-        suffixIcon: _controller.text.isEmpty || !widget.enabled
+        // Em campos de várias linhas o botão atrapalha; fica só no de 1 linha.
+        suffixIcon: _controller.text.isEmpty ||
+                !widget.enabled ||
+                widget.maxLines != 1
             ? null
             : IconButton(
                 tooltip: 'Limpar',

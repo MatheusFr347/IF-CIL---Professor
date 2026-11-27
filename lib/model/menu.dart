@@ -1,4 +1,6 @@
 import 'package:app_ifacil/pallete.dart';
+import 'package:app_ifacil/utils/helpers.dart';
+import 'package:app_ifacil/widgets/avatar_inicial.dart';
 import 'package:flutter/material.dart';
 
 class MenuButton extends StatelessWidget {
@@ -16,16 +18,13 @@ class MenuButton extends StatelessWidget {
   }
 }
 
+/// Menu lateral: só o que não está na barra inferior (perfil, ajuda, sair).
 class Aba extends StatelessWidget {
   const Aba({super.key});
 
   static const _itens = [
-    (Icons.home, 'Início'),
-    (Icons.description, 'Questões'),
-    (Icons.menu_book, 'Materiais'),
-    (Icons.group, 'Turmas'),
-    (Icons.chat_bubble_outline, 'Mural'),
-    (Icons.help, 'Ajuda'),
+    (Icons.person_outline, 'Perfil'),
+    (Icons.help_outline, 'Ajuda'),
   ];
 
   @override
@@ -34,28 +33,42 @@ class Aba extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            ListTile(
-              contentPadding: const EdgeInsets.all(20),
-              leading: Container(
-                width: 60,
-                height: 60,
-                color: const Color(0xFFE6F4EA),
-                alignment: Alignment.center,
-                child: const Text('A',
-                    style: TextStyle(
-                        color: Pallete.greenColor,
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold)),
+            const ListTile(
+              contentPadding: EdgeInsets.all(20),
+              leading: AvatarInicial(nome: 'Professor', tamanho: 56),
+              title: Text(
+                'Professor(a)',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Pallete.textColor,
+                ),
               ),
             ),
             const Divider(height: 1),
             for (final (icone, nome) in _itens)
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 28),
-                leading: Icon(icone, color: const Color.fromARGB(255, 72, 95, 82)),
+                leading: Icon(icone, color: Pallete.textSecondary),
                 title: Text(nome, style: const TextStyle(fontSize: 17)),
-                onTap: () => Navigator.pop(context),
+                onTap: () {
+                  mostrarEmBreve(context, nome);
+                  Navigator.pop(context);
+                },
               ),
+            const Spacer(),
+            const Divider(height: 1),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+              leading: const Icon(Icons.logout, color: Pallete.dangerColor),
+              title: const Text(
+                'Sair',
+                style: TextStyle(fontSize: 17, color: Pallete.dangerColor),
+              ),
+              // Volta para a primeira tela (login).
+              onTap: () =>
+                  Navigator.of(context).popUntil((rota) => rota.isFirst),
+            ),
           ],
         ),
       ),

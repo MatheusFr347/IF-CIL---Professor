@@ -1,5 +1,6 @@
 import 'package:app_ifacil/Professor/home.dart';
 import 'package:app_ifacil/pallete.dart';
+import 'package:app_ifacil/utils/helpers.dart';
 import 'package:app_ifacil/widgets/bg_button.dart';
 import 'package:app_ifacil/widgets/button.dart';
 import 'package:app_ifacil/widgets/greenbutton.dart';
@@ -34,9 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _emBreve(String recurso) {
     if (_carregando) return; // ignora cliques durante o carregamento
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('$recurso: em breve')));
+    mostrarEmBreve(context, recurso);
   }
 
   void _alternarTermos() {

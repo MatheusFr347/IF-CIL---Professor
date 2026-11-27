@@ -1,6 +1,8 @@
 import 'package:app_ifacil/pallete.dart';
+import 'package:app_ifacil/widgets/app_card.dart';
 import 'package:flutter/material.dart';
 
+/// Atalho do Início (Nova questão, Novo material, Ver turmas).
 class Buildactioncard extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -11,44 +13,28 @@ class Buildactioncard extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-});
+  });
+
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return AppCard(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12.0),
-      child: Container(
-        padding: const EdgeInsets.symmetric( vertical: 16.0,horizontal: 8.0),
-        decoration: BoxDecoration(
-          color: Colors.green.shade200,
-          borderRadius: BorderRadius.circular(12.0),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
-              spreadRadius: 1,
-              blurRadius: 4,
-              offset: Offset(0, 2),
-            )
-          ],
-          border: Border.all(color: Colors.green.shade200,),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: Pallete.blackColor, size: 28,),
-            const SizedBox(height: 8),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 12,
-                color: Pallete.blackColor
-              ),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: Pallete.greenColor, size: 26),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+              color: Pallete.textColor,
             ),
-          ],
-
-        ),
+          ),
+        ],
       ),
     );
   }
