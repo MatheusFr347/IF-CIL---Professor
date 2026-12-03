@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "/home/monk/Projetos/Clones-Github/ifacil/linux"
+    "cmake.sourceDirectory": "/home/monk/Projetos/Clones-Github/ifacil/linux",
+    "cmake.ignoreCMakeListsMissing": true
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "48966231102",
+    "project_id": "ifacil-4e76d",
+    "storage_bucket": "ifacil-4e76d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:48966231102:android:b5e92a014e968b5e695d6f",
+        "android_client_info": {
+          "package_name": "com.example.app_ifacil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVlUObM9BPACLejGuolPoQ1C0kwbX5PDQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
