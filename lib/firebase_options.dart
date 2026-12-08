@@ -46,6 +46,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '48966231102',
     projectId: 'ifacil-4e76d',
     authDomain: 'ifacil-4e76d.firebaseapp.com',
+    databaseURL: 'https://ifacil-4e76d-default-rtdb.firebaseio.com',
     storageBucket: 'ifacil-4e76d.firebasestorage.app',
     measurementId: 'G-0THK7T8LGX',
   );
@@ -55,24 +56,27 @@ class DefaultFirebaseOptions {
     appId: '1:48966231102:android:b5e92a014e968b5e695d6f',
     messagingSenderId: '48966231102',
     projectId: 'ifacil-4e76d',
+    databaseURL: 'https://ifacil-4e76d-default-rtdb.firebaseio.com',
     storageBucket: 'ifacil-4e76d.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDJl7mPpaYZL8UVKsOgx-AGqNEohK812xo',
     appId: '1:48966231102:ios:b64fd3474bc31150695d6f',
     messagingSenderId: '48966231102',
     projectId: 'ifacil-4e76d',
+    databaseURL: 'https://ifacil-4e76d-default-rtdb.firebaseio.com',
     storageBucket: 'ifacil-4e76d.firebasestorage.app',
+    iosClientId: '48966231102-5djciskdp3inibqd1dirqnh2eaa00n59.apps.googleusercontent.com',
     iosBundleId: 'com.example.appIfacil',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDJl7mPpaYZL8UVKsOgx-AGqNEohK812xo',
     appId: '1:48966231102:ios:b64fd3474bc31150695d6f',
     messagingSenderId: '48966231102',
     projectId: 'ifacil-4e76d',
+    databaseURL: 'https://ifacil-4e76d-default-rtdb.firebaseio.com',
     storageBucket: 'ifacil-4e76d.firebasestorage.app',
+    iosClientId: '48966231102-5djciskdp3inibqd1dirqnh2eaa00n59.apps.googleusercontent.com',
     iosBundleId: 'com.example.appIfacil',
   );
 
@@ -82,6 +86,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '48966231102',
     projectId: 'ifacil-4e76d',
     authDomain: 'ifacil-4e76d.firebaseapp.com',
+    databaseURL: 'https://ifacil-4e76d-default-rtdb.firebaseio.com',
     storageBucket: 'ifacil-4e76d.firebasestorage.app',
     measurementId: 'G-L2JLN1EKBV',
   );

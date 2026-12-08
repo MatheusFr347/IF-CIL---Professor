@@ -12,6 +12,7 @@ import 'package:app_ifacil/pallete.dart';
 import 'package:app_ifacil/utils/helpers.dart';
 import 'package:app_ifacil/widgets/app_card.dart';
 import 'package:app_ifacil/widgets/section_title.dart';
+import 'package:app_ifacil/data/auth_service.dart';
 import 'package:flutter/material.dart';
 
 /// Tudo o que o Início precisa, carregado de uma vez.
@@ -34,6 +35,8 @@ class DashboardInicial extends StatefulWidget {
 
 class _DashboardInicialState extends State<DashboardInicial> {
   late Future<_DadosInicio> _dados;
+  // Busca o nome uma vez só (não repete a cada rebuild da tela).
+  late final Future<String?> _nome = AuthService().nomeAtual();
 
   @override
   void initState() {
@@ -72,9 +75,12 @@ class _DashboardInicialState extends State<DashboardInicial> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(AppSizes.padding),
         children: [
-          Text(
-            saudacao(),
-            style: const TextStyle(fontSize: 15, color: Pallete.textSecondary),
+          FutureBuilder<String?>(
+            future: _nome,
+            builder: (context, snap) => Text(
+              saudacao(snap.data),
+              style: const TextStyle(fontSize: 15, color: Pallete.textSecondary),
+          ),
           ),
           const SizedBox(height: 4),
           const Text(

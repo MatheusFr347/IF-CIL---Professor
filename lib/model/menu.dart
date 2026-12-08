@@ -1,6 +1,8 @@
 import 'package:app_ifacil/pallete.dart';
 import 'package:app_ifacil/utils/helpers.dart';
 import 'package:app_ifacil/widgets/avatar_inicial.dart';
+import 'package:app_ifacil/data/auth_service.dart';
+import 'package:app_ifacil/login_screen.dart';
 import 'package:flutter/material.dart';
 
 class MenuButton extends StatelessWidget {
@@ -66,8 +68,15 @@ class Aba extends StatelessWidget {
                 style: TextStyle(fontSize: 17, color: Pallete.dangerColor),
               ),
               // Volta para a primeira tela (login).
-              onTap: () =>
-                  Navigator.of(context).popUntil((rota) => rota.isFirst),
+              onTap: () async {
+                await AuthService().sair();
+                if (!context.mounted) return;
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  (_) => false,
+                );
+              },
+
             ),
           ],
         ),

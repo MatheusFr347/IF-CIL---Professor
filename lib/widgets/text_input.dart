@@ -30,6 +30,7 @@ class TextInputField extends StatefulWidget {
   final TextCapitalization textCapitalization;
   final bool autofocus;
   final bool enabled;
+  final bool obscureText; //serve basicamente para esconder a senha
 
   /// 1 = linha única (padrão). Maior que 1 = texto longo (ex.: enunciado).
   final int maxLines;
@@ -49,6 +50,7 @@ class TextInputField extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.autofocus = false,
     this.enabled = true,
+    this.obscureText = false,
     this.maxLines = 1,
     this.minLines,
   });
@@ -93,6 +95,7 @@ class _TextInputFieldState extends State<TextInputField> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: _controller,
+      obscureText: widget.obscureText,
       focusNode: _focusNode,
       enabled: widget.enabled,
       autofocus: widget.autofocus,

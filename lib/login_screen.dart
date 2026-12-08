@@ -1,3 +1,6 @@
+import 'package:app_ifacil/data/auth_service.dart';
+import 'package:app_ifacil/Professor/cadastro_professor.dart';
+import 'package:app_ifacil/widgets/text_input.dart';
 import 'package:app_ifacil/Professor/home.dart';
 import 'package:app_ifacil/pallete.dart';
 import 'package:app_ifacil/utils/helpers.dart';
@@ -15,25 +18,40 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   // Estados que mudam a tela:
+  final _formKey = GlobalKey<FormState>();
+  final _email = TextEditingController();
+  final _senha = TextEditingController();
   bool _carregando = false; // botão "Entrar com Email" mostra o spinner
   bool _mostrarTermos = false; // "Termos de uso" expande e recolhe o texto
 
-  Future<void> _entrarComEmail() async {
-    setState(() => _carregando = true);
-
-    // Simula o tempo de uma autenticação. Troque pela real depois.
-    await Future.delayed(const Duration(seconds: 2));
-
-    if (!mounted) return;
-    setState(() => _carregando = false);
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ProfessorHome()),
-    );
+  @override
+  void dispose() {
+    _email.dispose();
+    _senha.dispose();
+    super.dispose();
   }
 
-  void _emBreve(String recurso) {
+
+   Future<void> _entrarComEmail() async { //
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _carregando = true);
+    try {
+      await AuthService().entrar(_email.text.trim(), _senha.text);
+      if (!mounted) return;
+      // pushReplacement: o botão "voltar" não retorna para o login.
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const ProfessorHome()),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      mostrarAviso(context, mensagemDeErro(e));
+    } finally {
+      if (mounted) setState(() => _carregando = false);
+    }
+  }
+
+   void _emBreve(String recurso) {
     if (_carregando) return; // ignora cliques durante o carregamento
     mostrarEmBreve(context, recurso);
   }
@@ -84,6 +102,38 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: () => _emBreve('Login com Google'),
               ),
               const SizedBox(height: 12),
+                Form(
+                key: _formKey,
+                child: SizedBox(
+                  width: 300,
+                  child: Column(
+                    children: [
+                      TextInputField(
+                        label: 'E-mail',
+                        icone: Icons.email_outlined,
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) => (v == null || !v.contains('@'))
+                            ? 'Informe um e-mail válido'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextInputField(
+                        label: 'Senha',
+                        icone: Icons.lock_outline,
+                        controller: _senha,
+                        obscureText: true,
+                        onSubmitted: (_) => _entrarComEmail(),
+                        validator: (v) => (v == null || v.length < 6)
+                            ? 'Mínimo de 6 caracteres'
+                            : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               Greenbutton(
                 label: 'Entrar com Email',
                 carregando: _carregando,
@@ -92,7 +142,10 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 12),
               BgButton(
                 label: 'Criar conta',
-                onPressed: () => _emBreve('Criar conta'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CadastroProfessor()),
+                ),
               ),
               const SizedBox(height: 80),
               const Text(

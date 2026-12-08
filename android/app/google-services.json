@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "48966231102",
+    "firebase_url": "https://ifacil-4e76d-default-rtdb.firebaseio.com",
     "project_id": "ifacil-4e76d",
     "storage_bucket": "ifacil-4e76d.firebasestorage.app"
   },
@@ -12,7 +13,12 @@
           "package_name": "com.example.app_ifacil"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "48966231102-kpgs2dneto8gn2r8022dlchppbk3ljdc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCVlUObM9BPACLejGuolPoQ1C0kwbX5PDQ"
@@ -20,7 +26,55 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "48966231102-kpgs2dneto8gn2r8022dlchppbk3ljdc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "48966231102-4dqt5686vj1uf8j55rjjdrck45j63ate.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.appIfacilAluno"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:48966231102:android:a32fd7910cf262a7695d6f",
+        "android_client_info": {
+          "package_name": "com.example.app_ifacil_aluno"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "48966231102-kpgs2dneto8gn2r8022dlchppbk3ljdc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVlUObM9BPACLejGuolPoQ1C0kwbX5PDQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "48966231102-kpgs2dneto8gn2r8022dlchppbk3ljdc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "48966231102-4dqt5686vj1uf8j55rjjdrck45j63ate.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.appIfacilAluno"
+              }
+            }
+          ]
         }
       }
     }

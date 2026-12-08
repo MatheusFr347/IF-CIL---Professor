@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 /// Funções auxiliares usadas em várias telas.
 
 /// "Bom dia", "Boa tarde" ou "Boa noite" conforme a hora.
-String saudacao([DateTime? agora]) {
+String saudacao([String? nome, DateTime? agora]) {
   final hora = (agora ?? DateTime.now()).hour;
-  if (hora < 12) return 'Bom dia, professor(a)';
-  if (hora < 18) return 'Boa tarde, professor(a)';
-  return 'Boa noite, professor(a)';
+  final who = (nome == null || nome.trim().isEmpty) ? 'professor(a)' : primeiroNome(nome);
+  if (hora < 12) return 'Bom dia, $who';
+  if (hora < 18) return 'Boa tarde, $who';
+  return 'Boa noite, $who';
 }
 
 /// 24/09/2024
