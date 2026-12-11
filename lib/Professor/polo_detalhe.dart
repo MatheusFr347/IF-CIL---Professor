@@ -51,7 +51,7 @@ class PoloDetalhe extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${polo.dias} — ${polo.horario} · ${polo.turno}',
+                      juntar([juntar([polo.dias, polo.horario], ' — '), polo.turno]),
                       style: const TextStyle(color: Pallete.textSecondary),
                     ),
                   ],

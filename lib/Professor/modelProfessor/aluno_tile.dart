@@ -38,7 +38,7 @@ class AlunoTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${aluno.poloNome} · ${aluno.matricula}',
+                  juntar([aluno.poloNome, aluno.matricula]),
                   style: const TextStyle(
                       fontSize: 13, color: Pallete.textSecondary),
                 ),

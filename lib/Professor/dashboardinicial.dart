@@ -3,7 +3,9 @@ import 'dart:async'; // .wait em grupo de Futures
 import 'package:app_ifacil/Professor/modelProfessor/bottonNavBar.dart';
 import 'package:app_ifacil/Professor/modelProfessor/buildActionCard.dart';
 import 'package:app_ifacil/Professor/modelProfessor/resumoitem.dart';
+import 'package:app_ifacil/Professor/atividades.dart';
 import 'package:app_ifacil/Professor/nova_questao.dart';
+import 'package:app_ifacil/Professor/novo_material.dart';
 import 'package:app_ifacil/data/repositorios.dart';
 import 'package:app_ifacil/models/atividade.dart';
 import 'package:app_ifacil/models/post_mural.dart';
@@ -11,6 +13,8 @@ import 'package:app_ifacil/models/resumo_turma.dart';
 import 'package:app_ifacil/pallete.dart';
 import 'package:app_ifacil/utils/helpers.dart';
 import 'package:app_ifacil/widgets/app_card.dart';
+import 'package:app_ifacil/widgets/atividade_tile.dart';
+import 'package:app_ifacil/widgets/erro_carregar.dart';
 import 'package:app_ifacil/widgets/section_title.dart';
 import 'package:app_ifacil/data/auth_service.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +71,12 @@ class _DashboardInicialState extends State<DashboardInicial> {
     if (enviada && mounted) await _atualizar();
   }
 
+  // Mesmo padrão: abre direto o formulário de novo material.
+  Future<void> _novoMaterial() async {
+    final publicado = await NovoMaterial.abrir(context);
+    if (publicado && mounted) await _atualizar();
+  }
+
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
@@ -107,7 +117,7 @@ class _DashboardInicialState extends State<DashboardInicial> {
                 child: Buildactioncard(
                   icon: Icons.menu_book_outlined,
                   label: 'Novo material',
-                  onTap: () => widget.onIrPara(Bottonnavbar.material),
+                  onTap: _novoMaterial,
                 ),
               ),
               const SizedBox(width: AppSizes.gap),
@@ -123,7 +133,7 @@ class _DashboardInicialState extends State<DashboardInicial> {
           FutureBuilder<_DadosInicio>(
             future: _dados,
             builder: (context, snapshot) {
-              if (snapshot.hasError) return _Erro(onTentar: _atualizar);
+              if (snapshot.hasError) return ErroCarregar(onTentar: _atualizar);
               if (!snapshot.hasData) {
                 return const Padding(
                   padding: EdgeInsets.only(top: 48),
@@ -175,7 +185,11 @@ class _DashboardInicialState extends State<DashboardInicial> {
               ],
             ),
           ),
-        const SectionTitle(titulo: 'Atividades recentes'),
+        SectionTitle(
+          titulo: 'Atividades recentes',
+          acao: 'Ver todas',
+          onAcao: () => Atividades.abrir(context),
+        ),
         if (dados.atividades.isEmpty)
           const Text(
             'Nenhuma atividade ainda.',
@@ -184,7 +198,15 @@ class _DashboardInicialState extends State<DashboardInicial> {
         for (final atividade in dados.atividades)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: _AtividadeTile(atividade: atividade),
+            child: AtividadeTile(
+              atividade: atividade,
+              // Tocar leva para a aba onde aquilo foi feito.
+              onTap: () => widget.onIrPara(
+                atividade.tipo == TipoAtividade.materialPublicado
+                    ? Bottonnavbar.material
+                    : Bottonnavbar.questoes,
+              ),
+            ),
           ),
       ],
     );
@@ -296,79 +318,6 @@ class _ResumoCardState extends State<_ResumoCard> {
                     ),
                   ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AtividadeTile extends StatelessWidget {
-  final Atividade atividade;
-
-  const _AtividadeTile({required this.atividade});
-
-  IconData get _icone => switch (atividade.tipo) {
-        TipoAtividade.questaoAprovada => Icons.check_circle,
-        TipoAtividade.questaoCriada => Icons.description,
-        TipoAtividade.materialPublicado => Icons.menu_book,
-      };
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: Pallete.greenLight,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(_icone, color: Pallete.greenColor, size: 20),
-          ),
-          const SizedBox(width: AppSizes.gap),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  atividade.descricao,
-                  style:
-                      const TextStyle(fontSize: 15, color: Pallete.textColor),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  tempoRelativo(atividade.data),
-                  style: const TextStyle(
-                      fontSize: 13, color: Pallete.textSecondary),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Erro extends StatelessWidget {
-  final VoidCallback onTentar;
-
-  const _Erro({required this.onTentar});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 48),
-      child: Column(
-        children: [
-          const Text(
-            'Não foi possível carregar os dados.',
-            style: TextStyle(color: Pallete.textSecondary),
-          ),
-          TextButton(onPressed: onTentar, child: const Text('Tentar de novo')),
         ],
       ),
     );

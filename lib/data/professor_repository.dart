@@ -3,6 +3,7 @@ import 'package:app_ifacil/models/post_mural.dart';
 import 'package:app_ifacil/models/questao.dart';
 import 'package:app_ifacil/models/resumo_turma.dart';
 import 'package:app_ifacil/models/turma.dart';
+import 'package:app_ifacil/models/material_estudo.dart';
 
 /// Contrato de dados do professor. As telas só conhecem esta classe.
 ///
@@ -41,6 +42,37 @@ abstract class ProfessorRepository {
 
   /// Questão aprovada já está no banco: o professor só pode pedir ao admin.
   Future<void> solicitarExclusao(String id);
+
+  // ---- Materiais ----
+   
+  /// Materiais publicados, mais recentes primeiro (atualiza sozinho).
+  Stream<List<MaterialEstudo>> materiais();
+
+  /// Publica um material novo (link) em nome do professor logado.
+  /// [videoUrl] é o vídeo de apoio opcional ('' = sem vídeo).
+  Future<void> publicarMaterial({
+    required String titulo,
+    required String disciplina,
+    required String descricao,
+    required String url,
+    String videoUrl = '',
+  });
+
+  /// Salva as alterações de um material do professor (mesmo id).
+  /// [videoUrl] vazio remove o vídeo de apoio.
+  Future<void> atualizarMaterial({
+    required String id,
+    required String titulo,
+    required String disciplina,
+    required String descricao,
+    required String url,
+    String videoUrl = '',
+  });
+
+  /// Exclui um material. Só o autor consegue (garantido pelas regras).
+  Future<void> excluirMaterial(String id);
+
+
 
   // ---- Turmas ----
   Future<List<Polo>> polos();

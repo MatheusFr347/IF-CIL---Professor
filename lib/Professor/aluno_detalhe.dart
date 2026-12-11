@@ -191,11 +191,10 @@ class _Cabecalho extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text('Matrícula: ${aluno.matricula}', style: secundario),
+                    if (aluno.matricula.isNotEmpty)
+                      Text('Matrícula: ${aluno.matricula}', style: secundario),
                     Text(
-                      [aluno.poloNome, aluno.poloTurno]
-                          .where((t) => t.isNotEmpty)
-                          .join(' · '),
+                      juntar([aluno.poloNome, aluno.poloTurno]),
                       style: secundario,
                     ),
                   ],

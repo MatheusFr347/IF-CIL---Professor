@@ -4,6 +4,8 @@ import 'package:app_ifacil/Professor/questoes.dart';
 import 'package:app_ifacil/Professor/turmas.dart';
 import 'package:app_ifacil/model/menu.dart';
 import 'package:app_ifacil/widgets/em_breve.dart';
+import 'package:app_ifacil/Professor/materiais.dart';
+import 'package:app_ifacil/Professor/perfil.dart';
 import 'package:flutter/material.dart';
 
 /// Casca do professor: AppBar + menu lateral + barra inferior.
@@ -21,10 +23,19 @@ class _ProfessorHomeState extends State<ProfessorHome> {
 
   void _irPara(int aba) => setState(() => _aba = aba);
 
+  // Muda quando o nome é alterado no perfil: a chave nova recria o
+  // Início, que busca o nome de novo para a saudação.
+  int _versaoPerfil = 0;
+
+  Future<void> _abrirPerfil() async {
+    final nomeMudou = await Perfil.abrir(context);
+    if (nomeMudou && mounted) setState(() => _versaoPerfil++);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: const Aba(),
+      drawer: Aba(onAbrirPerfil: _abrirPerfil),
       appBar: AppBar(
         leading: const MenuButton(),
         title: _aba == Bottonnavbar.inicio
@@ -34,12 +45,18 @@ class _ProfessorHomeState extends State<ProfessorHome> {
       body: IndexedStack(
         index: _aba,
         children: [
-          DashboardInicial(onIrPara: _irPara),
+          DashboardInicial(
+            key: ValueKey(_versaoPerfil),
+            onIrPara: _irPara,
+          ),
           const Questoes(),
           const Turmas(),
-          // Abas ainda não desenvolvidas (Material, Mural).
-          for (final (icone, nome) in Bottonnavbar.abas.skip(3))
-            EmBreve(titulo: nome, icone: icone),
+          const Materiais(),
+          // Mural ainda não foi desenvolvido.
+          EmBreve(
+            titulo: Bottonnavbar.abas[Bottonnavbar.mural].$2,
+            icone: Bottonnavbar.abas[Bottonnavbar.mural].$1,
+          ),
         ],
       ),
       bottomNavigationBar: Bottonnavbar(indiceAtual: _aba, onTap: _irPara),

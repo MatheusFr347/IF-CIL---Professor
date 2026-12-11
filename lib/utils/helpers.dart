@@ -57,6 +57,10 @@ Color corDaPresenca(double presenca) => presenca >= 0.85
         ? Pallete.warningColor
         : Pallete.dangerColor;
 
+/// Junta só as partes preenchidas: ['Polo Centro', '', 'Manhã'] -> "Polo Centro · Manhã".
+String juntar(Iterable<String> partes, [String separador = ' · ']) =>
+    partes.where((p) => p.trim().isNotEmpty).join(separador);
+
 /// "Ana Beatriz Costa" -> "Ana"
 String primeiroNome(String nome) => nome.trim().split(' ').first;
 

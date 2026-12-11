@@ -1,11 +1,11 @@
 import 'dart:async';
-
 import 'package:app_ifacil/data/professor_repository.dart';
 import 'package:app_ifacil/models/atividade.dart';
 import 'package:app_ifacil/models/post_mural.dart';
 import 'package:app_ifacil/models/questao.dart';
 import 'package:app_ifacil/models/resumo_turma.dart';
 import 'package:app_ifacil/models/turma.dart';
+import 'package:app_ifacil/models/material_estudo.dart';
 
 /// Dados fictícios no mesmo formato de documentos do Firestore
 /// (map + id), para a troca pelo Firebase ser direta.
@@ -140,6 +140,38 @@ class MockProfessorRepository implements ProfessorRepository {
     );
     _notificar();
   }
+    // ---- Materiais (só funcionam com o Firebase) ----
+
+  @override
+  Stream<List<MaterialEstudo>> materiais() => Stream.value(const []);
+
+  @override
+  Future<void> publicarMaterial({
+    required String titulo,
+    required String disciplina,
+    required String descricao,
+    required String url,
+    String videoUrl = '',
+  }) =>
+      throw UnimplementedError('Materiais disponíveis só com o Firebase.');
+
+  @override
+  Future<void> atualizarMaterial({
+    required String id,
+    required String titulo,
+    required String disciplina,
+    required String descricao,
+    required String url,
+    String videoUrl = '',
+  }) =>
+      throw UnimplementedError('Materiais disponíveis só com o Firebase.');
+
+  @override
+  Future<void> excluirMaterial(String id) =>
+      throw UnimplementedError('Materiais disponíveis só com o Firebase.');
+
+
+
 
   // ---- Turmas ----
 

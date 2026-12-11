@@ -268,13 +268,18 @@ class _PoloCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Etiqueta(texto: polo.turno, cor: Pallete.greenColor),
+                    if (polo.turno.isNotEmpty) ...[
+                      const SizedBox(width: 8),
+                      Etiqueta(texto: polo.turno, cor: Pallete.greenColor),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${alunos.length} alunos · ${polo.dias} — ${polo.horario}',
+                  juntar([
+                    '${alunos.length} ${alunos.length == 1 ? 'aluno' : 'alunos'}',
+                    juntar([polo.dias, polo.horario], ' — '),
+                  ]),
                   style: secundario,
                 ),
                 const SizedBox(height: 4),
